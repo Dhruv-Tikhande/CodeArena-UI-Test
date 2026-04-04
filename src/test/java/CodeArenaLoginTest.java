@@ -1,4 +1,5 @@
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
@@ -13,17 +14,20 @@ public class CodeArenaLoginTest {
 
         driver.get("http://localhost:3000/login");
 
+        // Use the default credentials
         driver.findElement(By.name("email")).sendKeys("user@codearena.com");
-        driver.findElement(By.name("password")).sendKeys("user123");
+        
+        // Type password and press ENTER
+        driver.findElement(By.name("password")).sendKeys("user123", Keys.RETURN);
 
-        driver.findElement(By.tagName("button")).click();
+        // Wait 4 seconds for the backend to process the login
+        Thread.sleep(4000); 
 
-        Thread.sleep(2000); 
-
+        // Check if we made it to the dashboard or problems page
         String currentUrl = driver.getCurrentUrl();
         boolean isSuccess = currentUrl.contains("problems") || currentUrl.contains("dashboard");
         
-        Assert.assertTrue(isSuccess, "Login failed! Did not redirect to dashboard or problems page.");
+        Assert.assertTrue(isSuccess, "Login failed! Current URL is: " + currentUrl);
 
         driver.quit();
     }
